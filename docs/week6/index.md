@@ -3,7 +3,7 @@
 Week 6 has students send logs, metrics and traces from every layer to the class stack, add runtime detection, and measure how well their detections work. CLO 6.
 
 ## Slides of Week 6
-[Week-6 Slide](assets/CYB601-Week6.pdf)
+[Week-6 Slide](CYB601-Week6.pdf)
 
 
 ## Assignments

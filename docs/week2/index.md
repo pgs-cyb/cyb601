@@ -3,7 +3,7 @@
 Week 2 shows how secure software gets built and has students turn their Week 1 diagram into a threat model, an attack tree and a risk register that every later lab reuses. CLOs 2 and 3.
 
 ## Slides of Week 2
-[Week-2 Slide](assets/CYB601-Week2.pdf)
+[Week-2 Slide](CYB601-Week2.pdf)
 
 ## Assignments
 

@@ -3,7 +3,7 @@
 Week 5 has students put a WAF in front of the application and measure what it stops, then enforce Zero Trust inside the cluster with network policy and mesh identity. CLOs 2, 5 and 6.
 
 ## Slides of Week 5
-[Week-5 Slide](assets/CYB601-Week5.pdf)
+[Week-5 Slide](CYB601-Week5.pdf)
 
 
 ## Assignments

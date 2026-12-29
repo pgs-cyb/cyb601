@@ -3,7 +3,7 @@
 Week 7 has students build a pipeline that ships only scanned, signed and inventoried images, and a cluster that refuses anything else. It also carries the second summative. CLOs 6 and 7.
 
 ## Slides of Week 7
-[Week-7 Slide](assets/CYB601-Week7.pdf)
+[Week-7 Slide](CYB601-Week7.pdf)
 
 
 ## Assignments

@@ -3,7 +3,7 @@
 Week 4 has students measure the host, cluster and images against baselines, fix them as code, and fix how the system handles keys and secrets. It also carries the first summative. CLOs 4 and 5.
 
 ## Slides of Week 4
-[Week-4 Slide](asstes/CYB601-Week4.pdf)
+[Week-4 Slide](CYB601-Week4.pdf)
 
 ## Assignments
 
@@ -41,7 +41,7 @@ You measure the host, cluster and images against baselines, remediate as code, f
 
 The six layers you build:
 
-![](docs/assets/lab4-defense-in-depth-layers.png)
+![](lab4-defense-in-depth-layers.png)
 
 ### Part A – Host baseline and remediation (about 75 min)
 
