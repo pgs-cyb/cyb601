@@ -2,6 +2,9 @@
 
 Week 4 has students measure the host, cluster and images against baselines, fix them as code, and fix how the system handles keys and secrets. It also carries the first summative. CLOs 4 and 5.
 
+## Slides of Week 4
+[Week-4 Slide](asstes/CYB601-Week4.pdf)
+
 ## Assignments
 
 Week 4 has four pieces of work: the discussion, the Google Skills lab, Lab 4 and Summative 1. All are due by Sunday at 11:59 p.m. Pacific, except the primary discussion post, due Thursday. This is a heavier week; start the lab early, because the report depends on it.
@@ -38,7 +41,7 @@ You measure the host, cluster and images against baselines, remediate as code, f
 
 The six layers you build:
 
-![](week4/lab4-defense-in-depth-layers.png)
+![](docs/assets/lab4-defense-in-depth-layers.png)
 
 ### Part A – Host baseline and remediation (about 75 min)
 

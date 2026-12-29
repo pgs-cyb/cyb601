@@ -1,6 +1,10 @@
 # Week 3 – Identity and access control engineering
 
 Week 3 has students break access control first, then rebuild it with a standards-based identity provider and least-privilege Kubernetes RBAC. CLO 5.
+
+## Slides of Week 3
+[Week-3 Slide](assets/CYB601-Week3.pdf)
+
 ## Assignments
 
 Week 3 has three pieces of work: the discussion, the Google Skills lab and Lab 3. All are due by Sunday at 11:59 p.m. Pacific, except the primary discussion post, due Thursday.
@@ -60,7 +64,7 @@ Deploy Keycloak from the starter manifests, then configure a realm. Do this thro
 
 Put oauth2-proxy in front of the customer API so that reaching `/admin` requires the `admin` role. The starter `app/identity/oauth2-proxy.yaml` has the gaps marked. Here is the flow you are building.
 
-![](week3/lab3-oauth2-proxy-flow.png)
+![](docs/assets/lab3-oauth2-proxy-flow.png)
 
 The proxy, not the API, talks to Keycloak and checks the role. The API only ever sees requests the proxy has already authorized.
 
