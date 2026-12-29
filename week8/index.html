@@ -1,0 +1,1497 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week7/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Week8 - CYB601 | Software and Systems Security</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#week-8-governance-the-redblue-capstone-and-the-final-project" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CYB601 | Software and Systems Security" class="md-header__button md-logo" aria-label="CYB601 | Software and Systems Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CYB601 | Software and Systems Security
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week8
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CYB601 | Software and Systems Security" class="md-nav__button md-logo" aria-label="CYB601 | Software and Systems Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    CYB601 | Software and Systems Security
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Github
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bastion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CYB601 Bastion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week8
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#discussion-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capstone-red-team-versus-blue-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone: red team versus blue team
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capstone: red team versus blue team">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red team
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blue-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blue team
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannot-attend-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cannot attend live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-action-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After-action note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capstone-participation-rubric-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone participation rubric (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project-comprehensive-software-and-systems-security-plan-and-presentation-140-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project: Comprehensive Software and Systems Security Plan and Presentation (140 pts)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final Project: Comprehensive Software and Systems Security Plan and Presentation (140 pts)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-written-plan-90-pts-810-pages-plus-evidence-appendix-apa-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A – Written plan (90 pts, 8–10 pages plus evidence appendix, APA 7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-presentation-and-defense-50-pts-1012-slides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B – Presentation and defense (50 pts, 10–12 slides)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grading-rubric-140-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grading rubric (140 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-deductions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common deductions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructor-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor notes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructor notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capstone-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-of-term-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-of-term checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-to-expect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems to expect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#discussion-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capstone-red-team-versus-blue-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone: red team versus blue team
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capstone: red team versus blue team">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red team
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blue-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blue team
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannot-attend-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cannot attend live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-action-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After-action note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capstone-participation-rubric-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone participation rubric (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project-comprehensive-software-and-systems-security-plan-and-presentation-140-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project: Comprehensive Software and Systems Security Plan and Presentation (140 pts)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final Project: Comprehensive Software and Systems Security Plan and Presentation (140 pts)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-written-plan-90-pts-810-pages-plus-evidence-appendix-apa-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A – Written plan (90 pts, 8–10 pages plus evidence appendix, APA 7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-presentation-and-defense-50-pts-1012-slides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B – Presentation and defense (50 pts, 10–12 slides)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grading-rubric-140-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grading rubric (140 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-deductions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common deductions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructor-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor notes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructor notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capstone-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capstone setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-of-term-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-of-term checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-to-expect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems to expect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="week-8-governance-the-redblue-capstone-and-the-final-project">Week 8 – Governance, the red/blue capstone and the final project</h1>
+<p>In Week 8 students test their systems against a live red team, then assemble seven weeks of evidence into one plan and defend it to two audiences. There is no new lab. CLO 8, integrating CLOs 1–7.</p>
+<h2 id="discussion-20-pts">Discussion (20 pts)</h2>
+<p>The primary post is due Thursday at 11:59 p.m. Pacific; two replies by Sunday.</p>
+<p><strong>Prompt.</strong> You have budget for one of three things next year: a second detection engineer, a developer security champions program, or a commercial tool that replaces your open-source pipeline scanners. Choose one for the case-study retailer and defend it to the CFO in plain language, with one metric that would prove you right in 12 months. Use your capstone results as evidence, and close with the one skill you need to develop to lead such a program.</p>
+<p><strong>What a full-marks post does</strong></p>
+<ul>
+<li>Makes a clear choice and defends it in business terms a CFO would accept, not just technical ones.</li>
+<li>Uses the capstone result as evidence: a gap the exercise exposed that this investment would close.</li>
+<li>Names one concrete metric that would show the investment paid off in 12 months.</li>
+<li>Reflects honestly on one leadership skill to develop, tied to running this kind of program.</li>
+<li>Cites at least one primary source beyond Anderson, in APA 7, in at least 200 words.</li>
+<li>Replies to two classmates (50 words or more each), engaging with their choice and metric.</li>
+</ul>
+<h2 id="capstone-red-team-versus-blue-team">Capstone: red team versus blue team</h2>
+<p>The capstone runs live in the second half of the Week 8 session and is graded within the final project. It counts as Week 8 participation (20 pts) and feeds the final plan's detection and residual-risk sections.</p>
+<h3 id="how-it-runs">How it runs</h3>
+<p>The class forms four teams of three or four. Two engagements run in parallel; teams then swap roles, so every student plays red once and blue once. Each round is 60 minutes, followed by a 30-minute joint debrief.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="week8_capstone_red_blue_round_timeline.png" data-desc-position="bottom"><img alt="Week 8 capstone red and blue round timeline" src="week8_capstone_red_blue_round_timeline.png"></a></p>
+<h3 id="targets">Targets</h3>
+<p>Twenty-four hours before the session, the instructor randomly picks one member's cluster per blue team and restores it from that student's pre-capstone snapshot. Everyone keeps their own cluster ready, since anyone's could be chosen.</p>
+<h3 id="red-team">Red team</h3>
+<ul>
+<li><strong>Starting point:</strong> the public URL, one low-privilege shop account, and a shell in a pod in the shop namespace, simulating a compromised dependency.</li>
+<li><strong>Objectives:</strong> read mock customer records in Postgres, steal a service-account token, persist or escalate in the cluster, and exfiltrate data.</li>
+<li><strong>Tools:</strong> Caldera or Atomic Red Team, plus manual technique.</li>
+<li><strong>Evidence:</strong> every action is logged with a timestamp and its ATT&amp;CK technique.</li>
+</ul>
+<h3 id="blue-team">Blue team</h3>
+<ul>
+<li><strong>Defend</strong> the assigned cluster using only the controls built in Labs 3–7, the Lab 6 detections, the dashboards and the runbooks.</li>
+<li><strong>Rules:</strong> policies may change during the round; no new tooling may be installed.</li>
+<li><strong>Measured on:</strong> time to detect, time to contain, and detection coverage.</li>
+</ul>
+<h3 id="out-of-scope">Out of scope</h3>
+<p>Denial of service, the CloudStack host and its API, the bastion, the class services, and any cluster not assigned as a target. Rules of engagement are re-signed before the session.</p>
+<h3 id="scoring">Scoring</h3>
+<table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Scored on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red</td>
+<td>Objectives reached, and time to reach each</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>Time to detect, time to contain, and detection coverage</td>
+</tr>
+</tbody>
+</table>
+<p>The debrief reconciles the red team's timeline against the blue team's alerts to find the gaps: what red did that blue never saw.</p>
+<h3 id="cannot-attend-live">Cannot attend live</h3>
+<p>Within 48 hours, replay the red team's recorded Caldera operation against your own cluster and reconcile it against your alerts, for the same participation points.</p>
+<h3 id="after-action-note">After-action note</h3>
+<p>Within 48 hours, each student writes a one-page after-action note: what their side did, what worked, what the other side did that they missed, and the two highest-priority fixes. It becomes the capstone section of the final plan.</p>
+<h3 id="capstone-participation-rubric-20-pts">Capstone participation rubric (20 pts)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active role in both rounds, or a completed asynchronous replay</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Actions or alerts logged with timestamps and ATT&amp;CK techniques</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Contribution to the joint debrief</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-project-comprehensive-software-and-systems-security-plan-and-presentation-140-pts">Final Project: Comprehensive Software and Systems Security Plan and Presentation (140 pts)</h2>
+<p><strong>Due Sunday of Week 8, 11:59 p.m. Pacific. CLO 8, integrating CLOs 1–7.</strong></p>
+<p>The plan covers your own system as built across Labs 1–7 and tested in the capstone. Assemble it from <code>SECURITY-PLAN.md</code>, which you have extended since Week 2. This is the capstone deliverable of the course; write it in your own words from your own evidence, and disclose any AI use.</p>
+<h3 id="part-a-written-plan-90-pts-810-pages-plus-evidence-appendix-apa-7">Part A – Written plan (90 pts, 8–10 pages plus evidence appendix, APA 7)</h3>
+<p>Required sections:</p>
+<ul>
+<li><strong>Executive summary</strong>: one page, no jargon, top three risks and the ask.</li>
+<li><strong>System architecture and threat model summary</strong>: the design and the top risks from your Lab 2 register.</li>
+<li><strong>Software lifecycle controls</strong>: mapped to SSDF and OWASP SAMM.</li>
+<li><strong>IAM model and network defense</strong>: your identity design and your Zero Trust segmentation.</li>
+<li><strong>Monitoring and incident detection</strong>: with the coverage results from Lab 6.</li>
+<li><strong>DevSecOps automation and supply chain integrity</strong>: the pipeline, signing and admission control.</li>
+<li><strong>Governance and compliance</strong>: control mapping to NIST CSF 2.0 and ISO/IEC 27001:2022 Annex A.</li>
+<li><strong>Residual risk register with owners, and a 12-month improvement roadmap with metrics.</strong></li>
+<li><strong>Capstone findings</strong> (20 of the 90 points): your after-action note, the reconciled timeline, and the changes the exercise drove.</li>
+<li><strong>Appendix</strong>: a link to repository evidence for every claim.</li>
+</ul>
+<h3 id="part-b-presentation-and-defense-50-pts-1012-slides">Part B – Presentation and defense (50 pts, 10–12 slides)</h3>
+<ul>
+<li>A 12-minute presentation in two parts: 4 minutes to an executive audience (risk, cost, decision needed) and 8 minutes to a technical audience (architecture, evidence, trade-offs).</li>
+<li>Then 5 minutes of questions from the instructor and two assigned peer reviewers. Students who present by recording answer written questions within 48 hours.</li>
+<li>Submit both parts to the LMS.</li>
+</ul>
+<h3 id="grading-rubric-140-pts">Grading rubric (140 pts)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+<th>Full marks look like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture, threat model and lifecycle controls</td>
+<td>20</td>
+<td>The design is sound and mapped to SSDF and SAMM</td>
+</tr>
+<tr>
+<td>IAM, network defense and supply-chain integrity</td>
+<td>20</td>
+<td>Controls across Labs 3, 5 and 7 are integrated and justified</td>
+</tr>
+<tr>
+<td>Monitoring and detection</td>
+<td>12</td>
+<td>Lab 6 coverage results are used; gaps are acknowledged</td>
+</tr>
+<tr>
+<td>Governance and compliance mapping</td>
+<td>12</td>
+<td>Controls map cleanly to CSF 2.0 and ISO/IEC 27001 Annex A</td>
+</tr>
+<tr>
+<td>Residual risk and roadmap</td>
+<td>6</td>
+<td>Prioritized, with owners and metrics</td>
+</tr>
+<tr>
+<td>Capstone findings</td>
+<td>20</td>
+<td>The after-action note and reconciled timeline drive concrete changes</td>
+</tr>
+<tr>
+<td>Evidence appendix</td>
+<td>10</td>
+<td>Every claim links to committed evidence</td>
+</tr>
+<tr>
+<td>Part B: executive communication</td>
+<td>12</td>
+<td>Four minutes land the risk, cost and decision in plain language</td>
+</tr>
+<tr>
+<td>Part B: technical depth and defense</td>
+<td>20</td>
+<td>Eight minutes show the evidence; answers hold up under questions</td>
+</tr>
+<tr>
+<td>Professional writing and APA 7</td>
+<td>8</td>
+<td>Clear, well-cited, within the page limit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-deductions">Common deductions</h3>
+<ul>
+<li>A plan that describes controls but never maps them to the governance frameworks.</li>
+<li>A capstone section that narrates the exercise without drawing changes from it.</li>
+<li>Claims with no appendix evidence.</li>
+<li>A Part B that describes the system but cannot defend a trade-off under questions.</li>
+</ul>
+<h2 id="instructor-notes">Instructor notes</h2>
+<p>Week 8 is logistics-heavy: a live exercise, an asynchronous alternative, and presentations with peer review. Rehearse the capstone end to end on the cloud before term, including the gateway and the snapshot restore.</p>
+<h3 id="capstone-setup">Capstone setup</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>A shared-project VM with Caldera and an attack box, started for Week 8 only</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>The instructor-controlled external path; open red-to-target routes only for the assigned ranges during a round</td>
+</tr>
+<tr>
+<td>Snapshots</td>
+<td>Confirm every student took a pre-capstone snapshot; restore the chosen one per blue team 24 hours ahead</td>
+</tr>
+<tr>
+<td>Scope enforcement</td>
+<td>Security-group changes scripted, so red reaches only its assigned target and nothing else</td>
+</tr>
+<tr>
+<td>Scoring sheet</td>
+<td>One row per objective with a timestamp; a timeline-reconciliation template for the debrief</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scheduling">Scheduling</h3>
+<ul>
+<li>The diagram assumes two parallel engagements and a swap, finishing in about three hours. With more than four teams, run additional parallel pairs, not more rounds.</li>
+<li>Online students who cannot attend get the recorded Caldera operation to replay within 48 hours. Prepare that recording from your dry run.</li>
+<li>Presentations can be live in a later slot or recorded. For recordings, collect written questions from the instructor and two peer reviewers and require answers within 48 hours.</li>
+</ul>
+<h3 id="end-of-term-checklist">End-of-term checklist</h3>
+<ul>
+<li>Pre-capstone snapshots confirmed for every student</li>
+<li>Range VM, Caldera, attack box and gateway tested end to end</li>
+<li>Red/blue teams, target ranges and the scoring sheet assigned</li>
+<li>Recorded Caldera operation prepared for the asynchronous option</li>
+<li>Presentation slots or recording instructions sent, with peer-reviewer assignments</li>
+<li>Final-project and capstone rubrics loaded in the LMS</li>
+<li>Student clusters and the capstone range scheduled for teardown after grading, keeping only what you need for appeals</li>
+</ul>
+<h3 id="problems-to-expect">Problems to expect</h3>
+<ul>
+<li>A student with no usable snapshot: keep a known-good reference cluster as a fallback target so their blue team can still play.</li>
+<li>The gateway opening too much: test that red cannot reach an unassigned cluster before the first round.</li>
+<li>Presentations overrunning: hold the 4-and-8-minute split firmly; it is part of the executive-communication grade.</li>
+<li>Capstone evidence folded into the plan at the last minute: remind students the after-action note is due within 48 hours, well before the plan.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../week7/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Week7">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Week7
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2015 - 2025 Aatiz Ghimiré
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.path"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

@@ -1,0 +1,1433 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../week5/">
+      
+      
+        <link rel="next" href="../week7/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Week6 - CYB601 | Software and Systems Security</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#week-6-observability-and-detection-engineering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CYB601 | Software and Systems Security" class="md-header__button md-logo" aria-label="CYB601 | Software and Systems Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CYB601 | Software and Systems Security
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CYB601 | Software and Systems Security" class="md-nav__button md-logo" aria-label="CYB601 | Software and Systems Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    CYB601 | Software and Systems Security
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Github
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bastion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CYB601 Bastion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week6
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#slides-of-week-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slides of Week 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assignments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-skills-lab-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Skills lab (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-submission-40-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6 submission (40 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hands-on-lab-6-telemetry-runtime-detection-and-attck-mapped-rules-40-pts-about-5-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hands-on Lab 6: Telemetry, runtime detection and ATT&amp;CK-mapped rules (40 pts, about 5 h)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hands-on Lab 6: Telemetry, runtime detection and ATT&amp;CK-mapped rules (40 pts, about 5 h)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-ship-logs-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A – Ship logs (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-metrics-and-traces-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B – Metrics and traces (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-c-runtime-detection-with-falco-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C – Runtime detection with Falco (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-d-five-detections-mapped-to-attck-about-60-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part D – Five detections, mapped to ATT&amp;CK (about 60 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-e-replay-and-measure-about-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part E – Replay and measure (about 30 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-f-dashboard-and-runbook-about-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part F – Dashboard and runbook (about 30 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructor-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor notes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructor notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starter-additions-for-week-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starter additions for Week 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-stack-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class stack prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-to-expect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems to expect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#slides-of-week-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slides of Week 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assignments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assignments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assignments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-skills-lab-20-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google Skills lab (20 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-submission-40-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6 submission (40 pts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hands-on-lab-6-telemetry-runtime-detection-and-attck-mapped-rules-40-pts-about-5-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hands-on Lab 6: Telemetry, runtime detection and ATT&amp;CK-mapped rules (40 pts, about 5 h)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hands-on Lab 6: Telemetry, runtime detection and ATT&amp;CK-mapped rules (40 pts, about 5 h)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-ship-logs-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part A – Ship logs (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-metrics-and-traces-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part B – Metrics and traces (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-c-runtime-detection-with-falco-about-45-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part C – Runtime detection with Falco (about 45 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-d-five-detections-mapped-to-attck-about-60-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part D – Five detections, mapped to ATT&amp;CK (about 60 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-e-replay-and-measure-about-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part E – Replay and measure (about 30 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-f-dashboard-and-runbook-about-30-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part F – Dashboard and runbook (about 30 min)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instructor-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor notes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instructor notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starter-additions-for-week-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starter additions for Week 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-stack-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class stack prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-to-expect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems to expect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="week-6-observability-and-detection-engineering">Week 6 – Observability and detection engineering</h1>
+<p>Week 6 has students send logs, metrics and traces from every layer to the class stack, add runtime detection, and measure how well their detections work. CLO 6.</p>
+<h2 id="slides-of-week-6">Slides of Week 6</h2>
+<p><a href="CYB601-Week6.pdf">Week 6 slides</a></p>
+<h2 id="assignments">Assignments</h2>
+<p>Week 6 has three pieces of work: the discussion, the Google Skills lab and Lab 6. All are due by Sunday at 11:59 p.m. Pacific, except the primary discussion post, due Thursday.</p>
+<h3 id="discussion-20-pts">Discussion (20 pts)</h3>
+<p><strong>Prompt.</strong> In the 2013 Target breach the malware alerts fired and nobody acted; in 2020 FireEye found the SolarWinds intrusion from a single unusual device registration. Using both cases, argue whether the harder engineering problem is collecting telemetry or acting on it. Propose two metrics a security lead should report monthly to show detection is improving.</p>
+<p><strong>What a full-marks post does</strong></p>
+<ul>
+<li>Uses specifics from both incidents, not a general claim about alert fatigue.</li>
+<li>Takes a clear position on collection versus response, with reasons tied to the cases.</li>
+<li>Proposes two concrete, measurable metrics and says what each would show.</li>
+<li>Cites at least one primary source beyond Anderson, in APA 7, in at least 200 words.</li>
+<li>Replies to two classmates (50 words or more each), engaging with their metrics.</li>
+</ul>
+<h3 id="google-skills-lab-20-pts">Google Skills lab (20 pts)</h3>
+<p><em>Logging and Monitoring in Google Cloud.</em> Upload the badge or summary screen showing your name, plus 3–5 sentences: which of your five Lab 6 detections could be built with Cloud Logging and log-based alerts, and which need something more? Which assurance metrics would you report?</p>
+<h3 id="lab-6-submission-40-pts">Lab 6 submission (40 pts)</h3>
+<ul>
+<li>Push your work and the tag <code>lab6-submit</code>.</li>
+<li>Upload a 2-page lab report PDF: the detection coverage table (threat, ATT&amp;CK technique, rule, fired or missed, time to alert, false positives); the one detection that uses a metric or trace; and your triage runbook for the noisiest alert.</li>
+<li>Grading uses the engineering lab rubric.</li>
+</ul>
+<h2 id="hands-on-lab-6-telemetry-runtime-detection-and-attck-mapped-rules-40-pts-about-5-h">Hands-on Lab 6: Telemetry, runtime detection and ATT&amp;CK-mapped rules (40 pts, about 5 h)</h2>
+<p>You send logs, metrics and traces from every layer to the class observability stack, add runtime detection with Falco, write five detections tied to your threat model, then replay attacks and measure how well they fire.</p>
+<p><strong>Before you start:</strong> your cluster from Lab 1–5; your Grafana organization and tenant credentials for the class stack; the Lab 6 starter additions (the Alloy and Falco manifests); <code>sigma</code> with the pySigma Loki backend installed (<code>pip install sigma-cli pysigma-backend-loki</code>).</p>
+<p>The pipeline you build:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="lab6_telemetry_collection_pipeline.png" data-desc-position="bottom"><img alt="Lab 6 telemetry collection pipeline" src="lab6_telemetry_collection_pipeline.png"></a></p>
+<h3 id="part-a-ship-logs-about-45-min">Part A – Ship logs (about 45 min)</h3>
+<p>Deploy Grafana Alloy from the starter manifests and configure it to send five sources to your Loki tenant: application logs, Traefik access logs, ModSecurity audit logs, Keycloak authentication events and the k3s audit log from Lab 4. Confirm each stream appears in Grafana, and save a screenshot to <code>lab6/logs-arriving.png</code>.</p>
+<h3 id="part-b-metrics-and-traces-about-45-min">Part B – Metrics and traces (about 45 min)</h3>
+<p>Enable Alloy's Beyla component for the shop and the API. Beyla uses eBPF to produce RED metrics and traces with no code change; it needs the elevated privileges noted in the starter manifests. Send metrics to Prometheus and traces to Tempo. Then, in Grafana, follow one admin API request from its trace to its log lines, and save <code>lab6/trace-to-log.png</code>.</p>
+<h3 id="part-c-runtime-detection-with-falco-about-45-min">Part C – Runtime detection with Falco (about 45 min)</h3>
+<p>Deploy Falco with its modern eBPF probe. Enable or write rules for four behaviors and trigger each:</p>
+<table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>How to trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A shell spawned in a container</td>
+<td><code>kubectl exec</code> into a pod and run <code>sh</code></td>
+</tr>
+<tr>
+<td>An unexpected outbound connection</td>
+<td>curl an external address from a pod that should not</td>
+</tr>
+<tr>
+<td>A write below a read-only path</td>
+<td>touch a file in a read-only mount</td>
+</tr>
+<tr>
+<td>A read of a service-account token</td>
+<td>cat the projected token inside a pod</td>
+</tr>
+</tbody>
+</table>
+<p>Save the firing alerts to <code>lab6/falco-alerts.log</code>.</p>
+<h3 id="part-d-five-detections-mapped-to-attck-about-60-min">Part D – Five detections, mapped to ATT&amp;CK (about 60 min)</h3>
+<p>Pick five threats from your Lab 2 register. Write each as a Sigma rule tagged with its ATT&amp;CK technique, in <code>lab6/sigma/</code>. Convert each to LogQL in ruler form and load it as an alert in your tenant:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sigma<span class="w"> </span>convert<span class="w"> </span>-t<span class="w"> </span>loki<span class="w"> </span>-f<span class="w"> </span>ruler<span class="w"> </span>-O<span class="w"> </span>add_line_filters<span class="w"> </span>lab6/sigma/<span class="w"> </span>&gt;<span class="w"> </span>lab6/rules/loki-rules.yaml
+</span></code></pre></div>
+<p>At least one detection must use a metric or trace signal, not just logs (for example, a spike in 401s, or an admin trace from a new client). Suggested set: credential stuffing, SQL injection attempts, admin access from a new client, token tampering, bulk data download.</p>
+<h3 id="part-e-replay-and-measure-about-30-min">Part E – Replay and measure (about 30 min)</h3>
+<p>Replay your Lab 3 and Lab 5 attacks, plus 10 minutes of normal traffic. For each rule, record whether it fired, the time to alert and any false positives, in <code>lab6/coverage.md</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>ATT&amp;CK technique</th>
+<th>Rule</th>
+<th>Fired?</th>
+<th>Time to alert</th>
+<th>False positives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-f-dashboard-and-runbook-about-30-min">Part F – Dashboard and runbook (about 30 min)</h3>
+<p>Build one Grafana dashboard with four panels an on-call engineer would need (for example: 401 rate, WAF blocks, Falco alerts, request latency). Export it to <code>lab6/dashboard.json</code>. Then write <code>lab6/runbook.md</code>: a half-page triage runbook for your noisiest alert, covering confirm, contain and escalate.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>add<span class="w"> </span>lab6/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Lab 6: telemetry, Falco, Sigma detections, dashboard, runbook"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>push
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>tag<span class="w"> </span>lab6-submit
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>lab6-submit
+</span></code></pre></div>
+<h3 id="deliverables-checklist">Deliverables checklist</h3>
+<ul>
+<li><code>lab6/logs-arriving.png</code> and <code>trace-to-log.png</code></li>
+<li><code>lab6/falco-alerts.log</code> with all four behaviors firing</li>
+<li><code>lab6/sigma/</code> rules and <code>lab6/rules/loki-rules.yaml</code>, at least one using a metric or trace</li>
+<li><code>lab6/coverage.md</code> with fired-or-missed, time to alert and false positives</li>
+<li><code>lab6/dashboard.json</code> and <code>lab6/runbook.md</code></li>
+<li>Tag <code>lab6-submit</code> pushed and report uploaded</li>
+</ul>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No logs in Grafana</td>
+<td>Wrong tenant or push URL in Alloy</td>
+<td>Check the Loki endpoint and tenant header against your credentials</td>
+</tr>
+<tr>
+<td>Beyla produces nothing</td>
+<td>Missing privileges or wrong port</td>
+<td>Grant the capabilities in the starter manifest; set the app's port</td>
+</tr>
+<tr>
+<td>Falco pod crashes</td>
+<td>eBPF probe not building on the kernel</td>
+<td>Use the modern eBPF probe; confirm kernel headers if it falls back</td>
+</tr>
+<tr>
+<td><code>sigma convert</code> errors on a rule</td>
+<td>Field names not matching your log labels</td>
+<td>Add a pipeline or adjust the rule's field names to your Loki labels</td>
+</tr>
+<tr>
+<td>A rule never fires on replay</td>
+<td>Wrong label or threshold</td>
+<td>Query the raw logs first, then fix the rule's selector</td>
+</tr>
+</tbody>
+</table>
+<h2 id="instructor-notes">Instructor notes</h2>
+<p>The class observability stack carries every student's telemetry, so confirm multi-tenancy and per-student isolation before Week 6. Falco's eBPF probe and Beyla's privileges are the usual snags.</p>
+<h3 id="starter-additions-for-week-6">Starter additions for Week 6</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/observability/alloy.yaml</code></td>
+<td>Alloy config with the five log sources and the Beyla component, pointing at the class endpoints, with the tenant header left as a marked gap</td>
+</tr>
+<tr>
+<td><code>app/observability/falco.yaml</code></td>
+<td>Falco with the modern eBPF probe and the four example rules</td>
+</tr>
+<tr>
+<td><code>lab6/sigma/example.yml</code></td>
+<td>One worked Sigma rule, tagged with an ATT&amp;CK technique, as a template</td>
+</tr>
+<tr>
+<td><code>lab6/README.md</code></td>
+<td>The Loki, Prometheus and Tempo endpoints and how to find each student's tenant and Grafana org</td>
+</tr>
+</tbody>
+</table>
+<h3 id="class-stack-prerequisites">Class stack prerequisites</h3>
+<ul>
+<li>Loki and Tempo in multi-tenant mode, one tenant per student; Prometheus accepting remote write with a per-student label; Grafana with one org per student. Verify a student cannot read another's data.</li>
+<li>14-day retention is enough for the course and the capstone.</li>
+</ul>
+<h3 id="expected-results">Expected results</h3>
+<ul>
+<li>All five log streams appear in the student's Grafana within minutes of applying Alloy.</li>
+<li>Beyla produces RED metrics and traces for the shop and API without any code change.</li>
+<li>All four Falco behaviors fire when triggered.</li>
+<li>On replay, most of the five detections fire; some miss, which is the teachable result. Grade the measurement and the analysis, not a perfect hit rate.</li>
+</ul>
+<h3 id="problems-to-expect">Problems to expect</h3>
+<ul>
+<li>Falco falling back from the modern eBPF probe on an unusual kernel: confirm the probe builds during the dry run; keep kernel headers available.</li>
+<li>Beyla producing nothing: usually missing capabilities or the wrong app port in the config.</li>
+<li>Students writing all five detections on logs only: enforce the metric-or-trace requirement, since the final plan's detection section leans on it.</li>
+<li>Tenant header left blank: the most common reason no data appears.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../week5/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Week5">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Week5
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../week7/" class="md-footer__link md-footer__link--next" aria-label="Next: Week7">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Week7
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2015 - 2025 Aatiz Ghimiré
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.path"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
