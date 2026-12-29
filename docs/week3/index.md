@@ -3,7 +3,7 @@
 Week 3 has students break access control first, then rebuild it with a standards-based identity provider and least-privilege Kubernetes RBAC. CLO 5.
 
 ## Slides of Week 3
-[Week-3 Slide](CYB601-Week3.pdf)
+[Week-3 Slide](./CYB601-Week3.pdf)
 
 ## Assignments
 
@@ -64,7 +64,7 @@ Deploy Keycloak from the starter manifests, then configure a realm. Do this thro
 
 Put oauth2-proxy in front of the customer API so that reaching `/admin` requires the `admin` role. The starter `app/identity/oauth2-proxy.yaml` has the gaps marked. Here is the flow you are building.
 
-![](lab3-oauth2-proxy-flow.png)
+![Lab 3 OAuth2 Proxy and Keycloak flow](./lab3-oauth2-proxy-flow.png)
 
 The proxy, not the API, talks to Keycloak and checks the role. The API only ever sees requests the proxy has already authorized.
 

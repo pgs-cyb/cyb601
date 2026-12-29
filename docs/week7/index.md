@@ -42,7 +42,7 @@ You build a GitHub Actions pipeline that scans, builds, inventories and signs th
 
 The two gates you connect:
 
-[embed: node/5b6dd291-c8e8]
+![Lab 7 pipeline to admission gates](lab7_pipeline_to_admission_two_gates.png)
 
 ### Part A – Pipeline stages (about 60 min)
 

@@ -26,7 +26,7 @@ The capstone runs live in the second half of the Week 8 session and is graded wi
 
 The class forms four teams of three or four. Two engagements run in parallel; teams then swap roles, so every student plays red once and blue once. Each round is 60 minutes, followed by a 30-minute joint debrief.
 
-[embed: node/3cb2ca7b-ebde]
+![Week 8 capstone red and blue round timeline](week8_capstone_red_blue_round_timeline.png)
 
 ### Targets
 

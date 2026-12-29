@@ -3,7 +3,7 @@
 Week 2 shows how secure software gets built and has students turn their Week 1 diagram into a threat model, an attack tree and a risk register that every later lab reuses. CLOs 2 and 3.
 
 ## Slides of Week 2
-[Week-2 Slide](CYB601-Week2.pdf)
+[Week-2 Slide](./CYB601-Week2.pdf)
 
 ## Assignments
 
@@ -60,8 +60,6 @@ Worked example, to set the level of detail:
 Build one attack tree for your highest-value asset, at least three levels deep, with a cost or skill estimate on each leaf. Draw it in Threat Dragon, draw.io or by hand, and save it as `lab2/attack-tree.png`. Identify the cheapest path and name it in your report.
 
 Here is a worked example for the goal of reading customer records. Yours must target your own highest-value asset and reflect your own architecture.
-
-[embed: node/d97a6382-815a]
 
 The red leaf marks the cheapest path. Even with strong database controls, a phished admin who also defeats MFA reaches the data, which is why Lab 3 requires a second factor on the admin role.
 

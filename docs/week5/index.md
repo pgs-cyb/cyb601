@@ -38,6 +38,7 @@ You attack the shop, put a WAF in front of it and tune it, then close the inside
 
 **Before you start:** your cluster from Lab 1–4, now hardened; ZAP; the Lab 5 starter additions (the WAF Deployment and the Istio ambient values file). The three layers you build and what each stops:
 
+![Lab 5 WAF, network policy and mesh defense layers](lab5_three_layer_defense_waf_networkpolicy_mesh.png)
 
 ### Part A – Baseline attack (about 30 min)
 

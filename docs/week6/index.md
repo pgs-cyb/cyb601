@@ -3,7 +3,7 @@
 Week 6 has students send logs, metrics and traces from every layer to the class stack, add runtime detection, and measure how well their detections work. CLO 6.
 
 ## Slides of Week 6
-[Week-6 Slide](CYB601-Week6.pdf)
+[Week 6 slides](./CYB601-Week6.pdf)
 
 
 ## Assignments
@@ -40,7 +40,7 @@ You send logs, metrics and traces from every layer to the class observability st
 
 The pipeline you build:
 
-[embed: node/cd6f25f7-a04e]
+![Lab 6 telemetry collection pipeline](./lab6_telemetry_collection_pipeline.png)
 
 ### Part A – Ship logs (about 45 min)
 
